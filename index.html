@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>GoldVault - Premium Varlık Takibi</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Kişisel altın varlık yönetimi ve takip uygulaması">
+    <meta name="theme-color" content="#D4AF37">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GoldVault">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <main class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fa-solid fa-coins"></i>
+                    <h1>Gold<span class="gold-text">Vault</span></h1>
+                </div>
+                <!-- Settings -->
+                <div class="header-controls">
+                    <select id="currency-selector" class="currency-select">
+                        <option value="TRY">₺ TRY</option>
+                        <option value="USD">$ USD</option>
+                        <option value="EUR">€ EUR</option>
+                    </select>
+                    <button id="theme-toggle" class="theme-btn" title="Tema Değiştir">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="subtitle">Kişisel Altın Varlık Yönetimi</p>
+        </header>
+
+        <!-- Main Card -->
+        <div class="dashboard-grid">
+
+            <!-- Portfolio Summary Card -->
+            <section class="card portfolio-card">
+                <div class="card-header">
+                    <h2>Toplam Varlık</h2>
+                    <span class="live-indicator"><span class="dot"></span> Güncel</span>
+                </div>
+                <div class="total-value-container">
+                    <span class="currency-symbol">₺</span>
+                    <span id="total-value" class="big-number">0,00</span>
+                </div>
+                <!-- Kar/Zarar Göstergesi -->
+                <div class="profit-loss-row">
+                    <div class="profit-loss-item" id="total-cost-container">
+                        <span class="pl-label">Toplam Maliyet</span>
+                        <span class="pl-value" id="total-cost">₺0,00</span>
+                    </div>
+                    <div class="profit-loss-item" id="profit-container">
+                        <span class="pl-label">Kar/Zarar</span>
+                        <span class="pl-value positive" id="profit-value">₺0,00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Assets List Card -->
+            <section class="card assets-card">
+                <h3>Varlıklarım</h3>
+                <div class="assets-list">
+
+                    <!-- Gram Altın -->
+                    <div class="asset-item" data-type="gram">
+                        <div class="asset-info">
+                            <span class="asset-name">Gram Altın</span>
+                            <span class="asset-price" id="price-gram">-- ₺</span>
+                        </div>
+                        <div class="asset-inputs">
+                            <div class="input-wrapper small">
+                                <input type="number" data-type="gram" data-field="amount" placeholder="0" min="0">
+                                <span class="input-suffix">Adet</span>
+                            </div>
+                            <div class="input-wrapper small cost-input">
+                                <input type="number" data-type="gram" data-field="cost" placeholder="Alış ₺" min="0">
+                                <span class="input-suffix">₺</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Çeyrek Altın -->
+                    <div class="asset-item" data-type="ceyrek">
+                        <div class="asset-info">
+                            <span class="asset-name">Çeyrek Altın</span>
+                            <span class="asset-price" id="price-ceyrek">-- ₺</span>
+                        </div>
+                        <div class="asset-inputs">
+                            <div class="input-wrapper small">
+                                <input type="number" data-type="ceyrek" data-field="amount" placeholder="0" min="0">
+                                <span class="input-suffix">Adet</span>
+                            </div>
+                            <div class="input-wrapper small cost-input">
+                                <input type="number" data-type="ceyrek" data-field="cost" placeholder="Alış ₺" min="0">
+                                <span class="input-suffix">₺</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yarım Altın -->
+                    <div class="asset-item" data-type="yarim">
+                        <div class="asset-info">
+                            <span class="asset-name">Yarım Altın</span>
+                            <span class="asset-price" id="price-yarim">-- ₺</span>
+                        </div>
+                        <div class="asset-inputs">
+                            <div class="input-wrapper small">
+                                <input type="number" data-type="yarim" data-field="amount" placeholder="0" min="0">
+                                <span class="input-suffix">Adet</span>
+                            </div>
+                            <div class="input-wrapper small cost-input">
+                                <input type="number" data-type="yarim" data-field="cost" placeholder="Alış ₺" min="0">
+                                <span class="input-suffix">₺</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tam Altın -->
+                    <div class="asset-item" data-type="tam">
+                        <div class="asset-info">
+                            <span class="asset-name">Tam Altın</span>
+                            <span class="asset-price" id="price-tam">-- ₺</span>
+                        </div>
+                        <div class="asset-inputs">
+                            <div class="input-wrapper small">
+                                <input type="number" data-type="tam" data-field="amount" placeholder="0" min="0">
+                                <span class="input-suffix">Adet</span>
+                            </div>
+                            <div class="input-wrapper small cost-input">
+                                <input type="number" data-type="tam" data-field="cost" placeholder="Alış ₺" min="0">
+                                <span class="input-suffix">₺</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cumhuriyet Altını -->
+                    <div class="asset-item" data-type="cumhuriyet">
+                        <div class="asset-info">
+                            <span class="asset-name">Cumhuriyet Altını</span>
+                            <span class="asset-price" id="price-cumhuriyet">-- ₺</span>
+                        </div>
+                        <div class="asset-inputs">
+                            <div class="input-wrapper small">
+                                <input type="number" data-type="cumhuriyet" data-field="amount" placeholder="0" min="0">
+                                <span class="input-suffix">Adet</span>
+                            </div>
+                            <div class="input-wrapper small cost-input">
+                                <input type="number" data-type="cumhuriyet" data-field="cost" placeholder="Alış ₺"
+                                    min="0">
+                                <span class="input-suffix">₺</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="info-text" style="margin-top: 16px;">
+                    <i class="fa-regular fa-circle-question"></i>
+                    "Alış ₺" alanına o altını kaç TL'ye aldığınızı girin.
+                </div>
+            </section>
+
+            <!-- Price Chart Card -->
+            <section class="card chart-card">
+                <div class="card-header">
+                    <h3>Fiyat Grafiği</h3>
+                    <select id="chart-type-selector" class="chart-select">
+                        <option value="gram">Gram Altın</option>
+                        <option value="ceyrek">Çeyrek Altın</option>
+                        <option value="yarim">Yarım Altın</option>
+                        <option value="tam">Tam Altın</option>
+                        <option value="cumhuriyet">Cumhuriyet</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="price-chart"></canvas>
+                </div>
+                <p class="chart-note">Son 7 günlük simüle edilmiş fiyat değişimi</p>
+            </section>
+
+            <!-- Target Price Alert Card -->
+            <section class="card alert-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-bell"></i> Fiyat Alarmı</h3>
+                </div>
+                <div class="alert-form">
+                    <div class="alert-row">
+                        <select id="alert-type">
+                            <option value="gram">Gram Altın</option>
+                            <option value="ceyrek">Çeyrek Altın</option>
+                            <option value="yarim">Yarım Altın</option>
+                            <option value="tam">Tam Altın</option>
+                            <option value="cumhuriyet">Cumhuriyet</option>
+                        </select>
+                        <div class="input-wrapper">
+                            <input type="number" id="alert-price" placeholder="Hedef Fiyat (₺)">
+                        </div>
+                        <button id="btn-set-alert" class="btn-alert">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="alerts-list" id="alerts-list">
+                    <!-- Aktif alarmlar burada listelenir -->
+                </div>
+            </section>
+
+            <!-- Transaction History Card -->
+            <section class="card history-card">
+                <div class="card-header">
+                    <h3>İşlem Geçmişi</h3>
+                    <button class="btn-add" id="btn-add-transaction">
+                        <i class="fa-solid fa-plus"></i> Ekle
+                    </button>
+                </div>
+                <div class="transactions-list" id="transactions-list">
+                    <div class="empty-state">
+                        <i class="fa-regular fa-clock"></i>
+                        <p>Henüz işlem kaydı yok</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="card actions-card">
+                <div class="action-buttons">
+                    <button id="btn-export-csv" class="action-btn">
+                        <i class="fa-solid fa-file-csv"></i>
+                        <span>CSV İndir</span>
+                    </button>
+                    <button id="btn-share-whatsapp" class="action-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>Paylaş</span>
+                    </button>
+                    <button id="btn-share-telegram" class="action-btn telegram">
+                        <i class="fa-brands fa-telegram"></i>
+                        <span>Paylaş</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Transaction Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Yeni İşlem Ekle</h3>
+                <button class="btn-close" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label>İşlem Türü</label>
+                    <select id="tx-action" required>
+                        <option value="buy">Alım</option>
+                        <option value="sell">Satım</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Altın Türü</label>
+                    <select id="tx-type" required>
+                        <option value="gram">Gram Altın</option>
+                        <option value="ceyrek">Çeyrek Altın</option>
+                        <option value="yarim">Yarım Altın</option>
+                        <option value="tam">Tam Altın</option>
+                        <option value="cumhuriyet">Cumhuriyet Altını</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Adet</label>
+                    <input type="number" id="tx-amount" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Birim Fiyat (₺)</label>
+                    <input type="number" id="tx-price" min="0" step="0.01" placeholder="Örn: 10245.00" required>
+                </div>
+                <div class="form-group">
+                    <label>Tarih</label>
+                    <input type="date" id="tx-date" required>
+                </div>
+                <button type="submit" class="btn-submit">Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker kayıtlı:', reg.scope))
+                    .catch(err => console.log('SW hatası:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
